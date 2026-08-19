@@ -1,0 +1,22 @@
+.App {
+  min-height: 100vh;
+}
+
+.page-title {
+  text-align: center;
+  color: var(--light-blue);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.roster-actions {
+  display: flex;
+  gap: 0.5rem;
+}
