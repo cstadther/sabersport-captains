@@ -2,6 +2,18 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ApiService from '../services/api'
 
+const TournamentPointsMeter = ({ points, maxPoints }) => {
+  const fillPercent = maxPoints > 0 ? Math.min(100, (points / maxPoints) * 100) : 0
+
+  return (
+    <div className="meter" title={`${points} tournament points`}>
+      <div className="meter-track">
+        <div className="meter-fill" style={{ width: `${fillPercent}%` }} />
+      </div>
+    </div>
+  )
+}
+
 const RankingPage = () => {
   const [rankings, setRankings] = useState([])
   const [loading, setLoading] = useState(true)
@@ -22,6 +34,9 @@ const RankingPage = () => {
     fetchRankings()
   }, [])
 
+  const highestPoints = rankings.reduce((max, team) => Math.max(max, team.tournament_points || 0), 0)
+  const maxTournamentPoints = highestPoints * 1.1
+
   return (
     <section className="section">
       <div className="container">
@@ -39,7 +54,7 @@ const RankingPage = () => {
                     <th>#</th>
                     <th>Team</th>
                     <th>Roster Size</th>
-                    <th>Honor</th>
+                    <th>Tournament Points</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -48,7 +63,9 @@ const RankingPage = () => {
                       <td>{index + 1}</td>
                       <td><Link to={`/team/${team.id}`}>{team.name}</Link></td>
                       <td>{team.roster_size}</td>
-                      <td>{team.honor}</td>
+                      <td>
+                        <TournamentPointsMeter points={team.tournament_points || 0} maxPoints={maxTournamentPoints} />
+                      </td>
                     </tr>
                   ))}
                 </tbody>

@@ -34,6 +34,18 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
 }
 
+a {
+  color: var(--light-blue);
+}
+
+a:visited {
+  color: var(--light-blue);
+}
+
+a:hover {
+  color: var(--pure-white);
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -193,8 +205,39 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--light-blue);
 }
 
+.sortable-header {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sortable-header:hover {
+  color: var(--pure-white);
+}
+
 .data-table tr:last-child td {
   border-bottom: none;
+}
+
+/* Meter (e.g. tournament points bar) */
+.meter {
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+}
+
+.meter-track {
+  flex: 1;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(59, 130, 246, 0.15);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue-gradient);
 }
 
 .card {
